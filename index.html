@@ -3,29 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Second Shift Studios</title>
+  <title>Second Shift Studios – Cozy mobile games</title>
+  <meta name="description" content="Second Shift Studios makes cozy mobile games, including Stack City, a town-building order-stacking game for iPhone and iPad.">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-           max-width: 720px; margin: 0 auto; padding: 48px 20px; text-align: center;
-           color: #3b2f2a; background: #fdf8f1; line-height: 1.6; }
-    h1 { color: #c0502f; font-size: 2.2em; margin-bottom: 0; }
-    .tag { color: #8a7a70; margin-top: 4px; }
-    .card { background: #fff; border-radius: 14px; padding: 24px; margin-top: 32px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-    h2 { color: #4f7a3a; margin-top: 0; }
-    a { color: #c0502f; }
+    :root { --ink: #3b2f2a; --soft: #8a7a70; --cream: #fdf8f1; --card: #fff; --orange: #c0502f; --green: #4f7a3a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           color: var(--ink); background: var(--cream); line-height: 1.6; }
+    a { color: var(--orange); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    header { text-align: center; padding: 56px 20px 32px; }
+    header h1 { margin: 0; font-size: 2.4em; color: var(--orange); letter-spacing: -0.5px; }
+    header p { margin: 8px 0 0; color: var(--soft); font-size: 1.1em; }
+
+    .game { background: var(--card); border-radius: 20px; padding: 32px;
+            box-shadow: 0 4px 18px rgba(60, 40, 20, 0.08); margin-bottom: 32px; }
+    .game-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .icon { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); flex-shrink: 0; }
+    .game h2 { margin: 0; font-size: 2em; }
+    .tagline { margin: 2px 0 10px; color: var(--green); font-weight: 600; font-size: 1.15em; }
+    .badge { display: inline-block; background: var(--green); color: #fff; padding: 6px 14px;
+             border-radius: 999px; font-weight: 600; font-size: 0.95em; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 28px;
+                padding: 0; margin: 28px 0; list-style: none; }
+    .features li { padding-left: 34px; position: relative; }
+    .features li span { position: absolute; left: 0; top: 0; font-size: 1.3em; }
+    .features strong { display: block; }
+
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .shots figure { margin: 0; text-align: center; }
+    .shots img { width: 100%; border-radius: 22px; border: 6px solid #2b2422; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+    .shots figcaption { margin-top: 8px; color: var(--soft); font-size: 0.95em; }
+
+    .soon { display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
+            background: linear-gradient(135deg, #e6f2fa, #f4faff); border: 2px dashed #9cc3dc; }
+    .soon .bubble { width: 96px; height: 96px; border-radius: 24px; background: #3f86b5; color: #fff;
+                    display: flex; align-items: center; justify-content: center; font-size: 3em; flex-shrink: 0; }
+    .soon h2 { font-size: 1.7em; }
+    .soon .when { color: #3f86b5; font-weight: 700; font-style: italic; margin: 2px 0 6px; font-size: 1.1em; }
+    .soon p { margin: 0; }
+
+    .contact { text-align: center; padding: 8px 20px 0; }
+    footer { text-align: center; color: var(--soft); font-size: 0.9em; padding: 32px 20px 48px; }
+
+    @media (max-width: 640px) {
+      .shots { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+      .game { padding: 22px; }
+      header h1 { font-size: 2em; }
+    }
   </style>
 </head>
 <body>
-  <h1>Second Shift Studios</h1>
-  <p class="tag">Cozy games, made after hours.</p>
+  <header>
+    <h1>Second Shift Studios</h1>
+    <p>Cozy little games, made on the second shift.</p>
+  </header>
 
-  <div class="card">
-    <h2>Stack City</h2>
-    <p>Stack orders, grow your shops, and build a cozy little town. Coming soon to iPhone and iPad.</p>
-    <p><a href="stackcity/privacy.html">Privacy Policy</a></p>
-  </div>
+  <main class="wrap">
 
-  <p style="margin-top:40px;">Contact: <a href="mailto:SecondShiftStudiosLLC@gmail.com">SecondShiftStudiosLLC@gmail.com</a></p>
+    <section class="game" id="stack-city">
+      <div class="game-top">
+        <img class="icon" src="stackcity/images/icon.jpg" alt="Stack City app icon">
+        <div>
+          <h2>Stack City</h2>
+          <p class="tagline">Stack orders. Grow your town.</p>
+          <span class="badge">Coming soon to the App Store for iPhone &amp; iPad</span>
+        </div>
+      </div>
+
+      <p style="margin-top: 22px;">Catch falling ingredients, stack the perfect order, and turn every happy customer into a
+      bigger, cozier town. Start with a little Burger Shack, then open a Flower Shop, a Bakery, a Bank and more, each with
+      its own twist on stacking. Decorate your shops, meet the townsfolk, and watch the seasons change.</p>
+
+      <ul class="features">
+        <li><span>🍔</span><strong>Quick, satisfying stacking</strong>Easy to pick up, tricky to master. Chase your best combo.</li>
+        <li><span>🏡</span><strong>Build your town</strong>Unlock new shops, clear the clouds and decorate every corner.</li>
+        <li><span>🃏</span><strong>Collect cards</strong>Open packs, complete sets and win prizes for your town.</li>
+        <li><span>⛄</span><strong>Seasonal events</strong>Snowmen, gingerbread, birdhouse towers and holiday postcards.</li>
+        <li><span>🌦️</span><strong>Real Weather</strong>Optional: your town's weather matches the weather outside.</li>
+        <li><span>🏆</span><strong>Game Center leaderboards</strong>Compare your highest stacks with friends.</li>
+      </ul>
+
+      <div class="shots">
+        <figure><img src="stackcity/images/town.jpg" alt="Stack City town map with the Flower Shop, Bakery and Grand Tower"><figcaption>Grow your town</figcaption></figure>
+        <figure><img src="stackcity/images/burger-shack.jpg" alt="Stacking a burger at the Burger Shack"><figcaption>Stack the perfect order</figcaption></figure>
+        <figure><img src="stackcity/images/cards.jpg" alt="Snow Day card collection"><figcaption>Collect seasonal cards</figcaption></figure>
+      </div>
+
+      <p style="margin: 24px 0 0; text-align: center; color: var(--soft);">Free to play. Ads only play when you choose to watch one.
+      · <a href="stackcity/privacy.html">Privacy Policy</a></p>
+    </section>
+
+    <section class="game soon" id="fishing-for-words">
+      <div class="bubble">🎣</div>
+      <div>
+        <h2>Fishing For Words</h2>
+        <p class="when">Coming Soon...</p>
+        <p>A cozy word game where you cast your line, reel in letters and catch the perfect word.</p>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2 style="margin-bottom: 4px;">Say hello</h2>
+      <p style="margin-top: 0;">Questions, feedback or bug reports? Email
+      <a href="mailto:SecondShiftStudiosLLC@gmail.com">SecondShiftStudiosLLC@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Second Shift Studios · <a href="stackcity/privacy.html">Stack City Privacy Policy</a></footer>
 </body>
 </html>
